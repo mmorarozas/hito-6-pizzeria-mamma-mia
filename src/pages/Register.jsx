@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const RegisterPage = () => {
+const Register = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -71,4 +71,4 @@ const RegisterPage = () => {
   );
 };
 
-export default RegisterPage;
+export default Register;
