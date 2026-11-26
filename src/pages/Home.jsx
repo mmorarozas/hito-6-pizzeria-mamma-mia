@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Header from "../components/Header";
 import CardPizza from "../components/CardPizza";
+import { pizzas as pizzasLocales } from "../pizzas";
 
 const Home = () => {
   const [pizzas, setPizzas] = useState([]);
@@ -13,6 +14,8 @@ const Home = () => {
         setPizzas(data);
       } catch (error) {
         console.error("Error al obtener las pizzas:", error);
+        // Si el servidor no responde, usamos los datos locales
+        setPizzas(pizzasLocales);
       }
     };
 

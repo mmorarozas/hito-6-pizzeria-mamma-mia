@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import pizzaRespaldo from "../assets/pnapolitana.png";
+import { pizzas } from "../pizzas";
 
 const Pizza = () => {
   const [pizza, setPizza] = useState(null);
@@ -12,6 +13,8 @@ const Pizza = () => {
         setPizza(data);
       } catch (error) {
         console.error("Error al obtener la pizza:", error);
+        // Si el servidor no responde, usamos los datos locales
+        setPizza(pizzas.find((p) => p.id.toLowerCase() === "p001"));
       }
     };
 
