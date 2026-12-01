@@ -1,25 +1,13 @@
-import { useEffect, useState } from "react";
+import { useContext } from "react";
+import { CartContext } from "../context/CartContext";
+import { PizzasContext } from "../context/PizzasContext";
 import pizzaRespaldo from "../assets/pnapolitana.png";
-import { pizzas } from "../pizzas";
 
 const Pizza = () => {
-  const [pizza, setPizza] = useState(null);
+  const { pizzas } = useContext(PizzasContext);
+  const { addToCart } = useContext(CartContext);
 
-  useEffect(() => {
-    const getPizza = async () => {
-      try {
-        const res = await fetch("http://localhost:5000/api/pizzas/p001");
-        const data = await res.json();
-        setPizza(data);
-      } catch (error) {
-        console.error("Error al obtener la pizza:", error);
-        // Si el servidor no responde, usamos los datos locales
-        setPizza(pizzas.find((p) => p.id.toLowerCase() === "p001"));
-      }
-    };
-
-    getPizza();
-  }, []);
+  const pizza = pizzas.find((p) => p.id.toLowerCase() === "p001");
 
   if (!pizza) {
     return <p className="text-center my-5">Cargando pizza...</p>;
@@ -54,8 +42,19 @@ const Pizza = () => {
             <h4 className="mb-0">
               Precio: ${pizza.price.toLocaleString("es-CL")}
             </h4>
-            {/* */}
-            <button className="btn btn-dark">Añadir 🛒</button>
+            <button
+              className="btn btn-dark"
+              onClick={() =>
+                addToCart({
+                  id: pizza.id,
+                  name: pizza.name,
+                  price: pizza.price,
+                  img: pizza.img,
+                })
+              }
+            >
+              Añadir 🛒
+            </button>
           </div>
         </div>
       </div>

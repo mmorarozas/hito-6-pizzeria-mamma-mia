@@ -1,5 +1,10 @@
+import { useContext } from "react";
+import { CartContext } from "../context/CartContext";
 import pizzaRespaldo from "../assets/pnapolitana.png";
-const CardPizza = ({ name, price, ingredients, img }) => {
+
+const CardPizza = ({ id, name, price, ingredients, img }) => {
+  const { addToCart } = useContext(CartContext);
+
   return (
     <div className="card" style={{ width: "18rem" }}>
       <img
@@ -26,7 +31,12 @@ const CardPizza = ({ name, price, ingredients, img }) => {
           <button className="btn btn-outline-secondary btn-sm">
             Ver Más 👀
           </button>
-          <button className="btn btn-outline-danger btn-sm">Añadir 🛒</button>
+          <button
+            className="btn btn-outline-danger btn-sm"
+            onClick={() => addToCart({ id, name, price, img })}
+          >
+            Añadir 🛒
+          </button>
         </div>
       </div>
     </div>

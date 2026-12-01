@@ -1,26 +1,10 @@
-import { useEffect, useState } from "react";
+import { useContext } from "react";
 import Header from "../components/Header";
 import CardPizza from "../components/CardPizza";
-import { pizzas as pizzasLocales } from "../pizzas";
+import { PizzasContext } from "../context/PizzasContext";
 
 const Home = () => {
-  const [pizzas, setPizzas] = useState([]);
-
-  useEffect(() => {
-    const getPizzas = async () => {
-      try {
-        const res = await fetch("http://localhost:5000/api/pizzas");
-        const data = await res.json();
-        setPizzas(data);
-      } catch (error) {
-        console.error("Error al obtener las pizzas:", error);
-        // Si el servidor no responde, usamos los datos locales
-        setPizzas(pizzasLocales);
-      }
-    };
-
-    getPizzas();
-  }, []);
+  const { pizzas } = useContext(PizzasContext);
 
   return (
     <div>
@@ -29,6 +13,7 @@ const Home = () => {
         {pizzas.map((pizza) => (
           <CardPizza
             key={pizza.id}
+            id={pizza.id}
             name={pizza.name}
             price={pizza.price}
             ingredients={pizza.ingredients}
